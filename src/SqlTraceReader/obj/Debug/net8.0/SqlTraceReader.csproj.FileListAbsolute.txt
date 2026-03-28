@@ -1,0 +1,11 @@
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\bin\Debug\net8.0\SqlTraceReader.deps.json
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\bin\Debug\net8.0\SqlTraceReader.dll
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\bin\Debug\net8.0\SqlTraceReader.pdb
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\SqlTraceReader.GeneratedMSBuildEditorConfig.editorconfig
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\SqlTraceReader.AssemblyInfoInputs.cache
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\SqlTraceReader.AssemblyInfo.cs
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\SqlTraceReader.csproj.CoreCompileInputs.cache
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\SqlTraceReader.dll
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\refint\SqlTraceReader.dll
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\SqlTraceReader.pdb
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\ref\SqlTraceReader.dll

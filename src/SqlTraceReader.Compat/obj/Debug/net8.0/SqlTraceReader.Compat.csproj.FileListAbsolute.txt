@@ -1,0 +1,15 @@
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\bin\Debug\net8.0\SqlTraceReader.Compat.deps.json
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\bin\Debug\net8.0\SqlTraceReader.Compat.dll
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\bin\Debug\net8.0\SqlTraceReader.Compat.pdb
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\bin\Debug\net8.0\SqlTraceReader.dll
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\bin\Debug\net8.0\SqlTraceReader.pdb
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTraceReader.Compat.csproj.AssemblyReference.cache
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTraceReader.Compat.GeneratedMSBuildEditorConfig.editorconfig
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTraceReader.Compat.AssemblyInfoInputs.cache
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTraceReader.Compat.AssemblyInfo.cs
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTraceReader.Compat.csproj.CoreCompileInputs.cache
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTrace.3D40669B.Up2Date
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTraceReader.Compat.dll
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\refint\SqlTraceReader.Compat.dll
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTraceReader.Compat.pdb
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\ref\SqlTraceReader.Compat.dll

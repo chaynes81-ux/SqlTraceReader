@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TrcConvert")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f5285dbff157fa2ec8100ada9a6c7fce5b6787ab")]
 [assembly: System.Reflection.AssemblyProductAttribute("TrcConvert")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TrcConvert")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

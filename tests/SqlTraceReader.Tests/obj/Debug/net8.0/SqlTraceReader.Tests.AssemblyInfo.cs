@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SqlTraceReader.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f5285dbff157fa2ec8100ada9a6c7fce5b6787ab")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a7191176794e77e58cf7881f101522846a071f8")]
 [assembly: System.Reflection.AssemblyProductAttribute("SqlTraceReader.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SqlTraceReader.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

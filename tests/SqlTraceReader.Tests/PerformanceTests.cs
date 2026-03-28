@@ -10,6 +10,9 @@ public class PerformanceTests
     [Fact]
     public void LargeFile_StreamsWithoutExcessiveMemory()
     {
+        if (!File.Exists(TestFile("full_trace_35mb.trc")))
+            return; // skip when test data file is not present
+
         // Warm up: run through the file once, let memory settle
         _ = StreamEvents(new TrcParser(TestFile("full_trace_35mb.trc")));
 
@@ -57,6 +60,9 @@ public class PerformanceTests
     [Fact]
     public void CompatApi_WorksOnLargeFile()
     {
+        if (!File.Exists(TestFile("full_trace_35mb.trc")))
+            return; // skip when test data file is not present
+
         using var tf = new SqlTraceReader.Compat.TraceFile();
         tf.InitializeAsReader(TestFile("full_trace_35mb.trc"));
         int count = 0;

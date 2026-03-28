@@ -18,16 +18,16 @@ internal static class TrcValueDecoder
 
         return typeCode switch
         {
-            1  => BinaryPrimitives.ReadInt32LittleEndian(raw),
-            2  => BinaryPrimitives.ReadInt64LittleEndian(raw),
-            3  => BitConverter.ToSingle(raw, 0),
-            4  => BitConverter.ToDouble(raw, 0),
-            5  => DateTime.FromFileTimeUtc(BinaryPrimitives.ReadInt64LittleEndian(raw)),
-            6  => DecodeSystemTime(raw),
+            1  => raw.Length >= 4  ? BinaryPrimitives.ReadInt32LittleEndian(raw)                          : (object?)null,
+            2  => raw.Length >= 8  ? BinaryPrimitives.ReadInt64LittleEndian(raw)                          : (object?)null,
+            3  => raw.Length >= 4  ? BitConverter.ToSingle(raw, 0)                                        : (object?)null,
+            4  => raw.Length >= 8  ? BitConverter.ToDouble(raw, 0)                                        : (object?)null,
+            5  => raw.Length >= 8  ? DateTime.FromFileTimeUtc(BinaryPrimitives.ReadInt64LittleEndian(raw)) : (object?)null,
+            6  => raw.Length >= 16 ? DecodeSystemTime(raw)                                                 : (object?)null,
             7  => raw,
             8  => DecodeUnicodeString(raw),
             9  => DecodeUnicodeString(raw),
-            10 => new Guid(raw.AsSpan(0, 16)),
+            10 => raw.Length >= 16 ? new Guid(raw.AsSpan(0, 16))                                          : (object?)null,
             _  => raw,
         };
     }

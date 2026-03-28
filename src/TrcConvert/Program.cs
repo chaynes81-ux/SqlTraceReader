@@ -59,31 +59,35 @@ internal static class Program
         {
             var parser = new TrcParser(filePath);
 
-            // Read events to populate header
-            var events = parser.ReadEvents().ToList();
-
-            // Write header info to stderr
-            Console.Error.WriteLine($"Server: {parser.Header.ServerName}");
-            Console.Error.WriteLine($"Hostname: {parser.Header.Hostname}");
-            Console.Error.WriteLine($"SQL Version: {parser.Header.SqlVersion}");
-
             if (countMode)
             {
-                // Count mode: print total and per-class breakdown
-                var total = events.Count;
-                Console.WriteLine($"Total events: {total}");
-                var byClass = events
-                    .GroupBy(e => e.EventClass)
-                    .OrderByDescending(g => g.Count())
-                    .ToList();
-                foreach (var group in byClass)
+                // Count mode: stream events, accumulate only counts
+                int total = 0;
+                var byClass = new Dictionary<int, int>();
+                foreach (var evt in parser.ReadEvents())
                 {
-                    Console.WriteLine($"  EventClass {group.Key}: {group.Count()}");
+                    total++;
+                    byClass.TryGetValue(evt.EventClass, out int existing);
+                    byClass[evt.EventClass] = existing + 1;
+                }
+
+                // Write header info to stderr after streaming
+                Console.Error.WriteLine($"Server: {parser.Header.ServerName}");
+                Console.Error.WriteLine($"Hostname: {parser.Header.Hostname}");
+                Console.Error.WriteLine($"SQL Version: {parser.Header.SqlVersion}");
+
+                Console.WriteLine($"Total events: {total}");
+                foreach (var kv in byClass.OrderByDescending(kv => kv.Value))
+                {
+                    Console.WriteLine($"  EventClass {kv.Key}: {kv.Value}");
                 }
                 return 0;
             }
 
-            // Resolve column IDs to use
+            // Resolve column IDs to use.
+            // For --columns: resolve names to IDs immediately (no file read needed).
+            // Otherwise: read the first event to trigger header population, then use
+            // parser.Header.ColumnIds. If still empty, fall back to a first-pass scan.
             List<int> columnIds;
             if (columnFilter != null && columnFilter.Length > 0)
             {
@@ -98,16 +102,28 @@ internal static class Program
                         return 1;
                     }
                 }
+
+                // Write header info to stderr (header parsed at construction time)
+                Console.Error.WriteLine($"Server: {parser.Header.ServerName}");
+                Console.Error.WriteLine($"Hostname: {parser.Header.Hostname}");
+                Console.Error.WriteLine($"SQL Version: {parser.Header.SqlVersion}");
             }
             else
             {
-                // Use columns defined in the trace header, sorted by ID
+                // Read the first event to ensure the file header is fully parsed
+                var firstEvent = parser.ReadEvents().FirstOrDefault();
+
+                // Write header info to stderr
+                Console.Error.WriteLine($"Server: {parser.Header.ServerName}");
+                Console.Error.WriteLine($"Hostname: {parser.Header.Hostname}");
+                Console.Error.WriteLine($"SQL Version: {parser.Header.SqlVersion}");
+
+                // Use columns from the trace header
                 columnIds = parser.Header.ColumnIds.OrderBy(id => id).ToList();
-                // Fallback: collect from events if header didn't provide them
-                if (columnIds.Count == 0)
+
+                if (columnIds.Count == 0 && firstEvent != null)
                 {
-                    // Fallback: use all known column IDs from TrcColumnInfo
-                    // by scanning which columns have data across all events
+                    // Fallback: scan the first event to detect present columns
                     var knownIds = new int[]
                     {
                         1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,
@@ -116,10 +132,9 @@ internal static class Program
                         61,62,64
                     };
                     var presentIds = new HashSet<int>();
-                    foreach (var evt in events)
-                        foreach (var id in knownIds)
-                            if (evt.HasColumn(id))
-                                presentIds.Add(id);
+                    foreach (var id in knownIds)
+                        if (firstEvent.HasColumn(id))
+                            presentIds.Add(id);
                     columnIds = presentIds.OrderBy(id => id).ToList();
                 }
             }
@@ -139,9 +154,9 @@ internal static class Program
             try
             {
                 if (format == "csv")
-                    WriteCsv(output, events, columnIds);
+                    WriteCsv(output, parser.ReadEvents(), columnIds);
                 else
-                    WriteJson(output, events, columnIds);
+                    WriteJson(output, parser.ReadEvents(), columnIds);
             }
             finally
             {
@@ -158,7 +173,7 @@ internal static class Program
         }
     }
 
-    private static void WriteCsv(TextWriter writer, IReadOnlyList<TrcEvent> events, IReadOnlyList<int> columnIds)
+    private static void WriteCsv(TextWriter writer, IEnumerable<TrcEvent> events, IReadOnlyList<int> columnIds)
     {
         // Header row: EventClass + column names
         var headers = new List<string> { "EventClass" };
@@ -182,7 +197,7 @@ internal static class Program
         }
     }
 
-    private static void WriteJson(TextWriter writer, IReadOnlyList<TrcEvent> events, IReadOnlyList<int> columnIds)
+    private static void WriteJson(TextWriter writer, IEnumerable<TrcEvent> events, IReadOnlyList<int> columnIds)
     {
         foreach (var evt in events)
         {

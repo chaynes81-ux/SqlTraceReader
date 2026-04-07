@@ -24,6 +24,9 @@ public sealed class TrcParser
 
     private readonly string _filePath;
 
+    // Fast lookup for dynamic column discovery — avoids O(n) Contains on the list
+    private readonly HashSet<int> _knownColumnIds = new();
+
     public TrcHeader Header { get; }
 
     public TrcParser(string filePath)
@@ -43,6 +46,9 @@ public sealed class TrcParser
     {
         using var reader = new TrcBinaryReader(_filePath);
 
+        // Reset dynamic column tracking for this enumeration pass
+        _knownColumnIds.Clear();
+
         // Global previous column values for delta compression.
         // Delta-referenced columns inherit from the most recent event that had
         // that column, regardless of EventClass.
@@ -57,7 +63,11 @@ public sealed class TrcParser
             if (firstEvent && eventClass == EcTraceHeader)
             {
                 if (colDefs.Count > 0)
+                {
                     Header.ColumnIds = colDefs;
+                    foreach (var id in colDefs)
+                        _knownColumnIds.Add(id);
+                }
 
                 if (columns.TryGetValue(ColStartTime, out var startTimeBytes))
                     Header.StartTime = (DateTime?)TrcValueDecoder.Decode(startTimeBytes, TrcColumnInfo.GetTypeCode(ColStartTime));
@@ -90,6 +100,13 @@ public sealed class TrcParser
                         evt.RawColumns[colId] = prevData;
                     }
                 }
+            }
+
+            // Dynamic column discovery: append any column IDs not in the header's list
+            foreach (var colId in evt.RawColumns.Keys)
+            {
+                if (_knownColumnIds.Add(colId))
+                    Header.ColumnIds.Add(colId);
             }
 
             // Update global previous values with this event's columns

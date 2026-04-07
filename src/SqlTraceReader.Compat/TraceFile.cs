@@ -19,8 +19,9 @@ public sealed class TraceFile : IDataReader
     // Ordered list of column IDs that define the schema for this trace
     private List<int> _columnIds = new();
 
-    // Ordinal (0-based index in _columnIds) → column ID mapping
-    // _columnIds[ordinal] = columnId
+    // Tracks how many columns were in Header.ColumnIds when we last built the schema.
+    // When the parser discovers new columns, this falls behind and triggers a rebuild.
+    private int _lastKnownColumnCount;
 
     // Case-insensitive name → ordinal lookup
     private Dictionary<string, int> _nameToOrdinal = new(StringComparer.OrdinalIgnoreCase);
@@ -71,6 +72,7 @@ public sealed class TraceFile : IDataReader
         }
 
         _columnIds = new List<int>(ids);
+        _lastKnownColumnCount = _parser!.Header.ColumnIds.Count;
         _nameToOrdinal = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
         for (int i = 0; i < _columnIds.Count; i++)
@@ -109,8 +111,8 @@ public sealed class TraceFile : IDataReader
 
         _current = _enumerator.Current;
 
-        // Build schema after the first read (header is populated now)
-        if (_columnIds.Count == 0)
+        // Build schema after the first read, or rebuild when parser discovers new columns
+        if (_columnIds.Count == 0 || _parser!.Header.ColumnIds.Count != _lastKnownColumnCount)
             BuildSchema();
 
         return true;

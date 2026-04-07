@@ -110,33 +110,19 @@ internal static class Program
             }
             else
             {
-                // Read the first event to ensure the file header is fully parsed
-                var firstEvent = parser.ReadEvents().FirstOrDefault();
+                // No explicit columns requested. Do a full first-pass scan to discover
+                // all column IDs that appear anywhere in the file (including columns
+                // not in the trace header definition, like ServerName).
+                // TrcParser dynamically expands Header.ColumnIds as it streams, so
+                // a full pass populates the complete list.
+                foreach (var _ in parser.ReadEvents()) { /* drain to discover all columns */ }
 
-                // Write header info to stderr
+                // Write header info to stderr (header is fully populated after scan)
                 Console.Error.WriteLine($"Server: {parser.Header.ServerName}");
                 Console.Error.WriteLine($"Hostname: {parser.Header.Hostname}");
                 Console.Error.WriteLine($"SQL Version: {parser.Header.SqlVersion}");
 
-                // Use columns from the trace header
                 columnIds = parser.Header.ColumnIds.OrderBy(id => id).ToList();
-
-                if (columnIds.Count == 0 && firstEvent != null)
-                {
-                    // Fallback: scan the first event to detect present columns
-                    var knownIds = new int[]
-                    {
-                        1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,
-                        21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,
-                        41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,
-                        61,62,64
-                    };
-                    var presentIds = new HashSet<int>();
-                    foreach (var id in knownIds)
-                        if (firstEvent.HasColumn(id))
-                            presentIds.Add(id);
-                    columnIds = presentIds.OrderBy(id => id).ToList();
-                }
             }
 
             TextWriter output;

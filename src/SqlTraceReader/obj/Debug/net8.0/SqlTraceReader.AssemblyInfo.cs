@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyDescriptionAttribute(("Cross-platform SQL Server .trc trace file parser. No SQL Server dependency requir" +
     "ed."))]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f9c7bc17784dc6b8c188f840e3fb7b064a52b870")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6b782b90eba8252376b470bd497bed1bd10e90b0")]
 [assembly: System.Reflection.AssemblyProductAttribute("SqlTraceReader")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SqlTraceReader")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

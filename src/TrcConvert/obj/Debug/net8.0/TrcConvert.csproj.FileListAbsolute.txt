@@ -16,3 +16,4 @@ D:\trc-research\SqlTraceReader\src\TrcConvert\obj\Debug\net8.0\refint\TrcConvert
 D:\trc-research\SqlTraceReader\src\TrcConvert\obj\Debug\net8.0\TrcConvert.pdb
 D:\trc-research\SqlTraceReader\src\TrcConvert\obj\Debug\net8.0\TrcConvert.genruntimeconfig.cache
 D:\trc-research\SqlTraceReader\src\TrcConvert\obj\Debug\net8.0\ref\TrcConvert.dll
+D:\trc-research\SqlTraceReader\src\TrcConvert\obj\Debug\net8.0\TrcConvert.sourcelink.json

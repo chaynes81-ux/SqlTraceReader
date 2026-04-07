@@ -9,3 +9,4 @@ D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\SqlTraceReade
 D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\refint\SqlTraceReader.dll
 D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\SqlTraceReader.pdb
 D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\ref\SqlTraceReader.dll
+D:\trc-research\SqlTraceReader\src\SqlTraceReader\obj\Debug\net8.0\SqlTraceReader.sourcelink.json

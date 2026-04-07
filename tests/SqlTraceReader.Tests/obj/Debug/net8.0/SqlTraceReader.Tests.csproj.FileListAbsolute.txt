@@ -109,3 +109,4 @@ D:\trc-research\SqlTraceReader\tests\SqlTraceReader.Tests\obj\Debug\net8.0\refin
 D:\trc-research\SqlTraceReader\tests\SqlTraceReader.Tests\obj\Debug\net8.0\SqlTraceReader.Tests.pdb
 D:\trc-research\SqlTraceReader\tests\SqlTraceReader.Tests\obj\Debug\net8.0\SqlTraceReader.Tests.genruntimeconfig.cache
 D:\trc-research\SqlTraceReader\tests\SqlTraceReader.Tests\obj\Debug\net8.0\ref\SqlTraceReader.Tests.dll
+D:\trc-research\SqlTraceReader\tests\SqlTraceReader.Tests\obj\Debug\net8.0\SqlTraceReader.Tests.sourcelink.json

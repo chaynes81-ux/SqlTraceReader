@@ -13,3 +13,4 @@ D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTra
 D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\refint\SqlTraceReader.Compat.dll
 D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTraceReader.Compat.pdb
 D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\ref\SqlTraceReader.Compat.dll
+D:\trc-research\SqlTraceReader\src\SqlTraceReader.Compat\obj\Debug\net8.0\SqlTraceReader.Compat.sourcelink.json

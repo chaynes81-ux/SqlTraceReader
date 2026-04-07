@@ -43,8 +43,10 @@ public sealed class TrcParser
     {
         using var reader = new TrcBinaryReader(_filePath);
 
-        // Track previous column values per EventClass for delta compression
-        var prevValues = new Dictionary<int, Dictionary<int, byte[]>>();
+        // Global previous column values for delta compression.
+        // Delta-referenced columns inherit from the most recent event that had
+        // that column, regardless of EventClass.
+        var prevValues = new Dictionary<int, byte[]>();
         bool firstEvent = true;
 
         foreach (var (eventClass, recordData) in reader.ReadRawEvents())
@@ -77,27 +79,23 @@ public sealed class TrcParser
                 RefColumns = refCols,
             };
 
-            // Resolve delta compression: copy inherited column values from previous event of same EventClass
-            if (refCols.Count > 0 && prevValues.TryGetValue(eventClass, out var prev))
+            // Resolve delta compression: copy inherited column values from the
+            // most recent event that had that column (global, not per-EventClass)
+            if (refCols.Count > 0)
             {
                 foreach (var colId in refCols)
                 {
-                    if (prev.TryGetValue(colId, out var prevData) && !evt.RawColumns.ContainsKey(colId))
+                    if (prevValues.TryGetValue(colId, out var prevData) && !evt.RawColumns.ContainsKey(colId))
                     {
                         evt.RawColumns[colId] = prevData;
                     }
                 }
             }
 
-            // Update previous values for this event class
-            if (!prevValues.TryGetValue(eventClass, out var stored))
-            {
-                stored = new Dictionary<int, byte[]>();
-                prevValues[eventClass] = stored;
-            }
+            // Update global previous values with this event's columns
             foreach (var kvp in evt.RawColumns)
             {
-                stored[kvp.Key] = kvp.Value;
+                prevValues[kvp.Key] = kvp.Value;
             }
 
             yield return evt;
